@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FoliageData" format=3 uid="uid://dmcb5ev7j6vi8"]
+
+[ext_resource type="Script" uid="uid://dt5hh2rxo8uij" path="res://addons/ScatterTool/foliage_data.gd" id="1_ouf4f"]
+
+[resource]
+script = ExtResource("1_ouf4f")
+metadata/_custom_type_script = "uid://dt5hh2rxo8uij"

@@ -2,6 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://8ct1enumsnu" path="res://grass.png" id="1_t7tip"]
 [ext_resource type="Texture2D" uid="uid://do2x5je3idlgk" path="res://grass_normal.png" id="2_tv015"]
+[ext_resource type="Script" uid="uid://baxc5bmetimqt" path="res://addons/proton_scatter/src/scatter.gd" id="3_yl83h"]
+[ext_resource type="Script" uid="uid://32u4x2cmdcd3" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="4_0shcw"]
+[ext_resource type="Script" uid="uid://db0lfc66ryrho" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="5_3txvh"]
+[ext_resource type="Script" uid="uid://dijnwicycy6qd" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="6_8t7vf"]
+[ext_resource type="Script" uid="uid://dq41mvpi01lxo" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="7_jvhnt"]
+[ext_resource type="Script" uid="uid://csqk813sc1jky" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="8_qgk1r"]
+[ext_resource type="Script" uid="uid://8jtx8wbna1pd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="9_yx7nb"]
+[ext_resource type="Script" uid="uid://blldu0aqo73ca" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_daj0n"]
+[ext_resource type="Script" uid="uid://be51sm0boxdb4" path="res://addons/proton_scatter/src/scatter_shape.gd" id="11_y7aq3"]
+[ext_resource type="Script" uid="uid://4kf5t8o0p5cw" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="12_o2i8s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lv0v5"]
 
@@ -33,8 +43,42 @@ adjustment_enabled = true
 adjustment_saturation = 1.5
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_yh8r4"]
+dof_blur_near_enabled = true
 
 [sub_resource type="Compositor" id="Compositor_t7tip"]
+
+[sub_resource type="Resource" id="Resource_yl83h"]
+script = ExtResource("6_8t7vf")
+amount = 75
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_0shcw"]
+script = ExtResource("7_jvhnt")
+position = Vector3(0.15, 0.15, 0.15)
+scale = Vector3(2, 2, 2)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_3txvh"]
+script = ExtResource("8_qgk1r")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_8t7vf"]
+script = ExtResource("9_yx7nb")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_jvhnt"]
+script = ExtResource("4_0shcw")
+stack = Array[ExtResource("5_3txvh")]([SubResource("Resource_yl83h"), SubResource("Resource_0shcw"), SubResource("Resource_3txvh"), SubResource("Resource_8t7vf")])
+
+[sub_resource type="Resource" id="Resource_my0fj"]
+script = ExtResource("12_o2i8s")
+size = Vector3(50, 1, 50)
+metadata/_custom_type_script = "uid://4kf5t8o0p5cw"
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=429391561]
 
@@ -56,3 +100,20 @@ sky_mode = 2
 environment = SubResource("Environment_lv0v5")
 camera_attributes = SubResource("CameraAttributesPractical_yh8r4")
 compositor = SubResource("Compositor_t7tip")
+
+[node name="ProtonScatter" type="Node3D" parent="." unique_id=1771344778]
+script = ExtResource("3_yl83h")
+render_mode = 1
+modifier_stack = SubResource("Resource_jvhnt")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://baxc5bmetimqt"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=1439481873]
+script = ExtResource("10_daj0n")
+path = "uid://b2e50uwtd0l3m"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=980379248]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("11_y7aq3")
+shape = SubResource("Resource_my0fj")
