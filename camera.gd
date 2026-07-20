@@ -1,5 +1,5 @@
 extends Camera3D
-@onready var player: CharacterBody3D = $".."
+@onready var player: CharacterBody3D = $"../.."
 
 var SENSITIVITY = 1.0
 var camera_anglev = 0.0
