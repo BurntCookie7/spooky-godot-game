@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://1vxfk7pojd6a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lv0v5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yh8r4"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lv0v5"]
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lv0v5"]
+
+[sub_resource type="Sky" id="Sky_yh8r4"]
+sky_material = SubResource("ProceduralSkyMaterial_lv0v5")
+
+[sub_resource type="Environment" id="Environment_lv0v5"]
+background_mode = 2
+sky = SubResource("Sky_yh8r4")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 0.6784314, 1)
+reflected_light_source = 2
+tonemap_exposure = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1733
+volumetric_fog_emission = Color(0.18120003, 0.18120006, 0.18120003, 1)
+adjustment_enabled = true
+adjustment_saturation = 1.5
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_yh8r4"]
+
+[sub_resource type="Compositor" id="Compositor_t7tip"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=429391561]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1333731496]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0, 0)
+shape = SubResource("BoxShape3D_lv0v5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=615420349]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("BoxMesh_yh8r4")
+surface_material_override/0 = SubResource("ORMMaterial3D_lv0v5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1424773894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.53138, 55.7856, -0.7804836)
+light_color = Color(1, 1, 0.83137256, 1)
+sky_mode = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1699678966]
+environment = SubResource("Environment_lv0v5")
+camera_attributes = SubResource("CameraAttributesPractical_yh8r4")
+compositor = SubResource("Compositor_t7tip")
