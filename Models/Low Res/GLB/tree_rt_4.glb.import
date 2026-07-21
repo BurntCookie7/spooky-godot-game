@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/tree_rt_4.glb-e35c3af3e3db8505bd03f58ab220e70
 
 [params]
 
-nodes/root_type=""
+nodes/root_type="StaticBody3D"
 nodes/root_name=""
 nodes/root_script=null
 nodes/apply_root_scale=true

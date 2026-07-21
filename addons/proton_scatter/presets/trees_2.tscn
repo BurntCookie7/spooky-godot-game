@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dfiwdltdw6bvn"]
+
+[ext_resource type="Script" uid="uid://baxc5bmetimqt" path="res://addons/proton_scatter/src/scatter.gd" id="1_d74mv"]
+[ext_resource type="Script" uid="uid://32u4x2cmdcd3" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_mddh0"]
+[ext_resource type="Script" uid="uid://db0lfc66ryrho" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="3_jh0he"]
+[ext_resource type="Script" uid="uid://dijnwicycy6qd" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="4_wj8ng"]
+[ext_resource type="Script" uid="uid://csqk813sc1jky" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="5_0lckj"]
+[ext_resource type="Script" uid="uid://8jtx8wbna1pd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="6_i15ac"]
+[ext_resource type="Script" uid="uid://dq41mvpi01lxo" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="7_778ut"]
+[ext_resource type="Script" uid="uid://dqwrcy1s5o2op" path="res://addons/proton_scatter/src/modifiers/offset_rotation.gd" id="8_g0njh"]
+[ext_resource type="Script" uid="uid://blldu0aqo73ca" path="res://addons/proton_scatter/src/scatter_item.gd" id="9_uw3rv"]
+[ext_resource type="Script" uid="uid://be51sm0boxdb4" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_llgyg"]
+[ext_resource type="Script" uid="uid://4kf5t8o0p5cw" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="11_mvfkt"]
+
+[sub_resource type="Resource" id="Resource_qu7wj"]
+script = ExtResource("4_wj8ng")
+amount = 200
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_xlclj"]
+script = ExtResource("5_0lckj")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_hlx0r"]
+script = ExtResource("6_i15ac")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_66pf4"]
+script = ExtResource("7_778ut")
+position = Vector3(15, 0, 15)
+scale = Vector3(2, 2, 2)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_1iidc"]
+script = ExtResource("8_g0njh")
+operation = 2
+rotation = Vector3(90, 0, 0)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_qhes2"]
+script = ExtResource("2_mddh0")
+stack = Array[ExtResource("3_jh0he")]([SubResource("Resource_qu7wj"), SubResource("Resource_xlclj"), SubResource("Resource_hlx0r"), SubResource("Resource_66pf4"), SubResource("Resource_1iidc")])
+
+[sub_resource type="Resource" id="Resource_bihkv"]
+script = ExtResource("11_mvfkt")
+size = Vector3(50, 1, 50)
+metadata/_custom_type_script = "uid://4kf5t8o0p5cw"
+
+[node name="ProtonScatter2" type="Node3D" unique_id=958058687]
+script = ExtResource("1_d74mv")
+modifier_stack = SubResource("Resource_qhes2")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://baxc5bmetimqt"
+
+[node name="ScatterItem" type="Node3D" parent="." unique_id=1683049301]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+script = ExtResource("9_uw3rv")
+path = "uid://nyj3j8sh71w4"
+
+[node name="ScatterShape" type="Node3D" parent="." unique_id=1184940197]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("10_llgyg")
+shape = SubResource("Resource_bihkv")
+
+[node name="ScatterOutput" type="Marker3D" parent="." unique_id=816858405]

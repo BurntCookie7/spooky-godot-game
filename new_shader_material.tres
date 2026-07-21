@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bjfmjjhiw0reb"]
+
+[ext_resource type="Shader" uid="uid://c8g5h81g6hc25" path="res://fading_leaves.tres" id="1_cabul"]
+[ext_resource type="Texture2D" uid="uid://bjwok68qh8wcr" path="res://Textures/Low Res/tree_rt_1.png" id="2_cabul"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cabul")
+shader_parameter/albedo_texture = ExtResource("2_cabul")
+shader_parameter/fade_start_dist = 0.0
+shader_parameter/fade_end_dist = 0.0

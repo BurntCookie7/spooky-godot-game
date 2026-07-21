@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cia67b5hei31y" path="res://camera.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://dqxnly3taa8cm" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://bh3wjmxtlnm58" path="res://hud.tscn" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://cfpyey1ktttk1" path="res://hud.gd" id="4_hqtel"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
 
@@ -31,7 +33,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38949776)
 light_color = Color(1, 1, 0.9019608, 1)
 light_energy = 0.0
 light_indirect_energy = 3.37
-light_volumetric_fog_energy = 0.1
+light_volumetric_fog_energy = 0.0
+light_size = 1.0
+light_specular = 0.0
 distance_fade_enabled = true
-spot_range = 4.2656703
-spot_angle = 44.60345
+spot_range = 9.0
+spot_angle = 49.59809
+
+[node name="Control" parent="head/Camera3D" unique_id=2039681369 instance=ExtResource("3_i3pqv")]
+offset_left = 4.0
+offset_top = -599.0
+offset_right = 442.0
+offset_bottom = -2.0
+size_flags_horizontal = 4
+script = ExtResource("4_hqtel")
+
+[connection signal="sprint_start" from="." to="head/Camera3D/Control" method="_on_character_body_3d_sprint_start"]
+[connection signal="sprint_stop" from="." to="head/Camera3D/Control" method="_on_player_sprint_stop"]
+[connection signal="can_sprint_again" from="head/Camera3D/Control" to="." method="_on_control_can_sprint_again"]
+[connection signal="out_of_stamina" from="head/Camera3D/Control" to="." method="_on_control_out_of_stamina"]
