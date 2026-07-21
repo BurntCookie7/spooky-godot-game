@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bs7g1eeixly4m"]
+
+[ext_resource type="Script" uid="uid://baxc5bmetimqt" path="res://addons/proton_scatter/src/scatter.gd" id="1_6sj3q"]
+[ext_resource type="Script" uid="uid://32u4x2cmdcd3" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_avera"]
+[ext_resource type="Script" uid="uid://db0lfc66ryrho" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="3_cunwi"]
+[ext_resource type="Script" uid="uid://dijnwicycy6qd" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="4_ae4fe"]
+[ext_resource type="Script" uid="uid://dq41mvpi01lxo" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="5_xjl7s"]
+[ext_resource type="Script" uid="uid://dqwrcy1s5o2op" path="res://addons/proton_scatter/src/modifiers/offset_rotation.gd" id="7_qcr3x"]
+[ext_resource type="Script" uid="uid://b0home5m0pkfa" path="res://addons/proton_scatter/src/modifiers/randomize_rotation.gd" id="8_dwgod"]
+[ext_resource type="Script" uid="uid://8jtx8wbna1pd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="9_8q70u"]
+[ext_resource type="Script" uid="uid://brfftbua851mp" path="res://addons/proton_scatter/src/modifiers/snap_transforms.gd" id="9_q7fx0"]
+[ext_resource type="Script" uid="uid://be51sm0boxdb4" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_lhw3q"]
+[ext_resource type="Script" uid="uid://4kf5t8o0p5cw" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="11_781nx"]
+[ext_resource type="Script" uid="uid://blldu0aqo73ca" path="res://addons/proton_scatter/src/scatter_item.gd" id="12_lnu1t"]
+[ext_resource type="PackedScene" uid="uid://5x40uuddb14d" path="res://bush_2.tscn" id="13_avera"]
+[ext_resource type="PackedScene" uid="uid://2ih8c02kcxuq" path="res://bush_1.tscn" id="14_xjl7s"]
+[ext_resource type="PackedScene" uid="uid://b2e50uwtd0l3m" path="res://tree_1.tscn" id="15_q7fx0"]
+[ext_resource type="PackedScene" uid="uid://nyj3j8sh71w4" path="res://tree_2.tscn" id="16_qcr3x"]
+[ext_resource type="Material" uid="uid://bjfmjjhiw0reb" path="res://new_shader_material.tres" id="17_q7fx0"]
+
+[sub_resource type="Resource" id="Resource_qcr3x"]
+script = ExtResource("4_ae4fe")
+amount = 500
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_dwgod"]
+script = ExtResource("5_xjl7s")
+position = Vector3(10, 0, 20)
+rotation = Vector3(90, 0, 0)
+scale = Vector3(8, 10, 10)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_781nx"]
+script = ExtResource("8_dwgod")
+rotation = Vector3(0, 0, 360)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_lnu1t"]
+script = ExtResource("9_8q70u")
+ray_direction = Vector3(0, 0, 0)
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_lhw3q"]
+script = ExtResource("7_qcr3x")
+operation = 2
+rotation = Vector3(90, 0, 0)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_8q70u"]
+script = ExtResource("9_q7fx0")
+position_step = Vector3(5, 5, 5)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_rpb50"]
+script = ExtResource("2_avera")
+stack = Array[ExtResource("3_cunwi")]([SubResource("Resource_qcr3x"), SubResource("Resource_dwgod"), SubResource("Resource_781nx"), SubResource("Resource_lnu1t"), SubResource("Resource_lhw3q"), SubResource("Resource_8q70u")])
+
+[sub_resource type="Resource" id="Resource_my0fj"]
+script = ExtResource("11_781nx")
+size = Vector3(150, 1, 150)
+metadata/_custom_type_script = "uid://4kf5t8o0p5cw"
+
+[node name="ProtonScatter" type="Node3D" unique_id=1979994430]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+script = ExtResource("1_6sj3q")
+render_mode = 1
+keep_static_colliders = true
+modifier_stack = SubResource("Resource_rpb50")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(5, 5, 5)
+metadata/_custom_type_script = "uid://baxc5bmetimqt"
+
+[node name="ScatterShape" type="Node3D" parent="." unique_id=1757906941]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("10_lhw3q")
+shape = SubResource("Resource_my0fj")
+
+[node name="tree_2" type="Node3D" parent="." unique_id=1459722497]
+script = ExtResource("12_lnu1t")
+proportion = 200
+source = 0
+path = "../tree2"
+
+[node name="bush_2" type="Node3D" parent="." unique_id=118265549]
+script = ExtResource("12_lnu1t")
+proportion = 150
+source = 0
+path = "../tree_rt_32"
+metadata/_custom_type_script = "uid://blldu0aqo73ca"
+
+[node name="tree_rt_42" parent="." unique_id=1605447695 instance=ExtResource("13_avera")]
+transform = Transform3D(1.6666663, 0, 0, 0, -7.285229e-08, -1.6666663, 0, 1.6666663, -7.285229e-08, 68.49859, -16.181086, 69.70465)
+
+[node name="tree1" parent="." unique_id=101317559 instance=ExtResource("14_xjl7s")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.16666666, 111.66666, 84.99999, 116.66666)
+
+[node name="tree2" parent="." unique_id=233818203 instance=ExtResource("15_q7fx0")]
+transform = Transform3D(1.6666664, 0, 0, 0, 1.6666664, 0, 0, 0, 1.6666664, 109.99999, 78.33332, 118.33331)
+
+[node name="tree_rt_32" parent="." unique_id=844231526 instance=ExtResource("16_qcr3x")]
+transform = Transform3D(1.6666664, 0, 0, 0, 1.6666664, 0, 0, 0, 1.6666664, 109.99999, 76.66666, 118.33331)
+
+[node name="ProtonScatterItem" type="Node3D" parent="." unique_id=357513113]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -5.8220015, 0)
+script = ExtResource("12_lnu1t")
+source = 0
+override_material = ExtResource("17_q7fx0")
+path = "../tree_rt_42"
+metadata/_custom_type_script = "uid://blldu0aqo73ca"

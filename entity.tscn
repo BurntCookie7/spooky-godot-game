@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bmj7xwol0j655" path="res://entity.gd" id="1_6e8rh"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e8rh"]
+albedo_color = Color(0.1955451, 0.1955451, 0.19554508, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l2lw7"]
+material = SubResource("StandardMaterial3D_6e8rh")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uqc13"]
 

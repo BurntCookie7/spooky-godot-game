@@ -4,10 +4,27 @@
 [ext_resource type="Script" uid="uid://dqxnly3taa8cm" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bh3wjmxtlnm58" path="res://hud.tscn" id="3_i3pqv"]
 [ext_resource type="Script" uid="uid://cfpyey1ktttk1" path="res://hud.gd" id="4_hqtel"]
+[ext_resource type="Shader" uid="uid://dtprx68bnbyfn" path="res://camera.gdshader" id="5_sweqy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_sweqy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hs0m"]
+albedo_color = Color(0.28523496, 0.2783795, 0.3249141, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hs0m"]
+shader = ExtResource("5_sweqy")
+shader_parameter/smearing = 0.0400000019
+shader_parameter/color_offset = 1.6299399954733396e-09
+shader_parameter/sharpening = 0.4
+shader_parameter/static_noise = 0.0230000010925
+shader_parameter/crack_center = Vector2(0.15, 0.85)
+shader_parameter/crack_intensity = 0.0
+shader_parameter/crack_size = 0.0
+shader_parameter/vertical_jitter = 0.002000000095
+shader_parameter/scanline_opacity = 0.0470000022325
+shader_parameter/vignette_intensity = 0.8470000402325
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=2083838889]
 script = ExtResource("1_onrkg")
@@ -18,7 +35,6 @@ headbob_amplitude = 0.1
 shape = SubResource("CapsuleShape3D_4flbx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=617981820]
-mesh = SubResource("CapsuleMesh_sh265")
 
 [node name="head" type="Node3D" parent="." unique_id=195590880]
 
@@ -28,8 +44,24 @@ current = true
 fov = 90.0
 script = ExtResource("1_4flbx")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="head/Camera3D" unique_id=422070472]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38949776)
+[node name="Control" parent="head/Camera3D" unique_id=2039681369 instance=ExtResource("3_i3pqv")]
+offset_left = 4.0
+offset_top = -599.0
+offset_right = 442.0
+offset_bottom = -2.0
+size_flags_horizontal = 4
+script = ExtResource("4_hqtel")
+
+[node name="Marker3D" type="Marker3D" parent="head" unique_id=314304195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08914408, -0.7772043)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="head/Marker3D" unique_id=1705802955]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.23603725, 0, -0.14625669)
+mesh = SubResource("CylinderMesh_sweqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_2hs0m")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="head/Marker3D/MeshInstance3D" unique_id=422070472]
+transform = Transform3D(5, 0, 0, 0, -2.1855693e-07, 5, 0, -5, -2.1855693e-07, -0.0032138824, -0.99172115, -0.02996993)
 light_color = Color(1, 1, 0.9019608, 1)
 light_energy = 0.0
 light_indirect_energy = 3.37
@@ -40,15 +72,22 @@ distance_fade_enabled = true
 spot_range = 9.0
 spot_angle = 49.59809
 
-[node name="Control" parent="head/Camera3D" unique_id=2039681369 instance=ExtResource("3_i3pqv")]
-offset_left = 4.0
-offset_top = -599.0
-offset_right = 442.0
-offset_bottom = -2.0
-size_flags_horizontal = 4
-script = ExtResource("4_hqtel")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=95926145]
 
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2041137860]
+light_mask = 2
+visibility_layer = 2
+material = SubResource("ShaderMaterial_2hs0m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="flashlight_signal" from="." to="head/Camera3D/Control" method="_on_character_body_3d_flashlight_signal"]
 [connection signal="sprint_start" from="." to="head/Camera3D/Control" method="_on_character_body_3d_sprint_start"]
 [connection signal="sprint_stop" from="." to="head/Camera3D/Control" method="_on_player_sprint_stop"]
 [connection signal="can_sprint_again" from="head/Camera3D/Control" to="." method="_on_control_can_sprint_again"]
+[connection signal="full_battery" from="head/Camera3D/Control" to="." method="_on_control_full_battery"]
+[connection signal="out_of_battery" from="head/Camera3D/Control" to="." method="_on_control_out_of_battery"]
 [connection signal="out_of_stamina" from="head/Camera3D/Control" to="." method="_on_control_out_of_stamina"]

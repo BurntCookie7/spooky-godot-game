@@ -1,10 +1,11 @@
 extends CharacterBody3D
 @onready var camera: Camera3D = $head/Camera3D
-@onready var flashlight: SpotLight3D = $head/Camera3D/SpotLight3D
 @onready var head: Node3D = $head
+@onready var flashlight: SpotLight3D = $head/Marker3D/MeshInstance3D/SpotLight3D
 
 signal sprint_start
 signal sprint_stop
+signal flashlight_signal
 
 @export_group("headbob")
 @export var headbob_frequency := 2.0
@@ -21,6 +22,7 @@ var walking = false
 var flashlight_on = false
 var sprinting = false
 var can_sprint = true
+var battery_full = true
 
 func _ready() -> void:
 	DEFAULT_CAM_HEIGHT = camera.transform.origin
@@ -52,6 +54,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
+	
+	if flashlight_on == true:
+		flashlight_signal.emit()
 	
 	handle_camera_tilt(input_dir, delta)
 	handle_sprint()
@@ -86,10 +91,11 @@ func handle_sprint():
 		sprint_stop.emit()
 
 func handle_flashlght():
-	if Input.is_action_just_pressed("F"):
+	if Input.is_action_just_pressed("F") and battery_full == true:
 		if flashlight_on == false:
 			flashlight.light_energy = 4.6
 			flashlight_on = true
+			flashlight_signal.emit()
 		elif flashlight_on == true:
 			flashlight.light_energy = 0.0
 			flashlight_on = false
@@ -104,3 +110,12 @@ func _on_control_out_of_stamina() -> void:
 
 func _on_control_can_sprint_again() -> void:
 	can_sprint = true
+
+
+func _on_control_out_of_battery() -> void:
+	battery_full = false
+	flashlight_on = false
+	flashlight.light_energy = 0.0
+
+func _on_control_full_battery() -> void:
+	battery_full = true

@@ -2,7 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://b8rd6vcr2ab1b" path="res://Models/Low Res/GLB/tree_rt_4.glb" id="1_kw4my"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kw4my"]
+height = 0.5161133
+radius = 0.024902344
+
 [node name="tree_rt_42" unique_id=1605447695 instance=ExtResource("1_kw4my")]
 
 [node name="tree_rt_4" parent="." index="0" unique_id=1855838933]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1886723713]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.119464e-08, -0.25610352)
+shape = SubResource("CylinderShape3D_kw4my")
+disabled = true

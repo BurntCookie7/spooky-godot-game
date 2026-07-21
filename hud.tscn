@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://bh3wjmxtlnm58"]
 
+[ext_resource type="Texture2D" uid="uid://cb7b1yvmhxf8" path="res://low.png" id="1_64ctp"]
+[ext_resource type="Texture2D" uid="uid://c2e3r0wmlqoho" path="res://full.png" id="2_8sq4i"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2snw"]
 bg_color = Color(0.31075305, 0.70717627, 0, 1)
 corner_radius_top_left = 6
@@ -27,3 +30,21 @@ grow_vertical = 0
 theme_override_styles/fill = SubResource("StyleBoxFlat_n2snw")
 value = 100.0
 show_percentage = false
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1529953349]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -167.0
+offset_right = 64.0
+offset_bottom = -34.0
+grow_vertical = 0
+step = 0.0
+value = 100.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("1_64ctp")
+texture_progress = ExtResource("2_8sq4i")
+texture_progress_offset = Vector2(0.4, 5.8)

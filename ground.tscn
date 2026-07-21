@@ -1,66 +1,11 @@
 [gd_scene format=3 uid="uid://dfsj8ssyv46ql"]
 
 [ext_resource type="Texture2D" uid="uid://8ct1enumsnu" path="res://grass.png" id="1_t7tip"]
+[ext_resource type="PackedScene" uid="uid://bs7g1eeixly4m" path="res://forrest.tscn" id="1_wnojy"]
 [ext_resource type="Texture2D" uid="uid://do2x5je3idlgk" path="res://grass_normal.png" id="2_tv015"]
-[ext_resource type="Script" uid="uid://baxc5bmetimqt" path="res://addons/proton_scatter/src/scatter.gd" id="3_yl83h"]
-[ext_resource type="Script" uid="uid://32u4x2cmdcd3" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="4_0shcw"]
-[ext_resource type="Script" uid="uid://db0lfc66ryrho" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="5_3txvh"]
-[ext_resource type="Script" uid="uid://dijnwicycy6qd" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="6_8t7vf"]
-[ext_resource type="Script" uid="uid://dq41mvpi01lxo" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="7_jvhnt"]
-[ext_resource type="Script" uid="uid://8jtx8wbna1pd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="9_yx7nb"]
-[ext_resource type="Script" uid="uid://dqwrcy1s5o2op" path="res://addons/proton_scatter/src/modifiers/offset_rotation.gd" id="10_0shcw"]
-[ext_resource type="Script" uid="uid://blldu0aqo73ca" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_daj0n"]
-[ext_resource type="Script" uid="uid://kmpmvbu65rdc" path="res://addons/proton_scatter/src/modifiers/offset_scale.gd" id="11_3txvh"]
-[ext_resource type="Script" uid="uid://b0home5m0pkfa" path="res://addons/proton_scatter/src/modifiers/randomize_rotation.gd" id="11_8t7vf"]
-[ext_resource type="Script" uid="uid://be51sm0boxdb4" path="res://addons/proton_scatter/src/scatter_shape.gd" id="11_y7aq3"]
-[ext_resource type="Script" uid="uid://4kf5t8o0p5cw" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="12_o2i8s"]
 [ext_resource type="PackedScene" uid="uid://cyrgeu63xt2b8" path="res://invisible wall.tscn" id="15_8t7vf"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3txvh"]
-
-[sub_resource type="Resource" id="Resource_yl83h"]
-script = ExtResource("6_8t7vf")
-amount = 800
-restrict_height = true
-reference_frame = 1
-
-[sub_resource type="Resource" id="Resource_0shcw"]
-script = ExtResource("7_jvhnt")
-position = Vector3(60, 0, 50)
-rotation = Vector3(90, 0, 0)
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_yx7nb"]
-script = ExtResource("11_3txvh")
-operation = 0
-scale = Vector3(0, 6, 0)
-
-[sub_resource type="Resource" id="Resource_qgk1r"]
-script = ExtResource("10_0shcw")
-operation = 2
-rotation = Vector3(90, 0, 0)
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_daj0n"]
-script = ExtResource("11_8t7vf")
-rotation = Vector3(0, 0, 360)
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_8t7vf"]
-script = ExtResource("9_yx7nb")
-ray_direction = Vector3(0, 0, 0)
-ray_length = 5.0
-ray_offset = 5.0
-remove_points_on_miss = false
-
-[sub_resource type="Resource" id="Resource_jvhnt"]
-script = ExtResource("4_0shcw")
-stack = Array[ExtResource("5_3txvh")]([SubResource("Resource_yl83h"), SubResource("Resource_0shcw"), SubResource("Resource_yx7nb"), SubResource("Resource_qgk1r"), SubResource("Resource_daj0n"), SubResource("Resource_8t7vf")])
-
-[sub_resource type="Resource" id="Resource_my0fj"]
-script = ExtResource("12_o2i8s")
-size = Vector3(150, 1, 150)
-metadata/_custom_type_script = "uid://4kf5t8o0p5cw"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0shcw"]
 transparency = 1
@@ -124,31 +69,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.53138, 55.7856, -0.7804836
 light_color = Color(1, 1, 0.83137256, 1)
 sky_mode = 2
 
-[node name="ProtonScatter" type="Node3D" parent="." unique_id=1771344778]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
-script = ExtResource("3_yl83h")
-global_seed = -10
-render_mode = 2
-modifier_stack = SubResource("Resource_jvhnt")
-Performance/use_chunks = true
-Performance/chunk_dimensions = Vector3(5, 5, 5)
-metadata/_custom_type_script = "uid://baxc5bmetimqt"
-
-[node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=980379248]
-transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
-script = ExtResource("11_y7aq3")
-shape = SubResource("Resource_my0fj")
-
-[node name="tree_2" type="Node3D" parent="ProtonScatter" unique_id=115540992]
-script = ExtResource("10_daj0n")
-proportion = 200
-path = "uid://nyj3j8sh71w4"
-
-[node name="bush_2" type="Node3D" parent="ProtonScatter" unique_id=278417665]
-script = ExtResource("10_daj0n")
-proportion = 150
-path = "uid://5x40uuddb14d"
-metadata/_custom_type_script = "uid://blldu0aqo73ca"
+[node name="forrest" parent="." unique_id=1979994430 instance=ExtResource("1_wnojy")]
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1272020332]
 transform = Transform3D(150, 0, 0, 0, 1, 0, 0, 0, 150, -0.12857628, 7.6293945e-06, 0.007299423)

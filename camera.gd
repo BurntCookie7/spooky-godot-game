@@ -1,5 +1,6 @@
 extends Camera3D
 @onready var player: CharacterBody3D = $"../.."
+@onready var head: Node3D = $".."
 
 var SENSITIVITY = 1.0
 var camera_anglev = 0.0
@@ -23,7 +24,7 @@ func _input(event):
 			var changev = -event.relative.y*SENSITIVITY
 			if camera_anglev + changev > -90 and camera_anglev + changev < 90:
 				camera_anglev += changev
-				rotate_x( deg_to_rad(changev))
+				head.rotate_x( deg_to_rad(changev))
 			
 	if Input.is_action_just_pressed("ui_cancel"):
 		if mouse_locked == true:
